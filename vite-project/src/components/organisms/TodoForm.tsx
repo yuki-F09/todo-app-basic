@@ -1,7 +1,7 @@
 
 //import { Input } from "../ui/input"
 
-import { /*getFirestore, */ doc, setDoc, addDoc,collection,serverTimestamp } from 'firebase/firestore';
+import { /*getFirestore, */  addDoc,collection,serverTimestamp } from 'firebase/firestore';
 import { db } from '@/firebase';
 import { useNavigate } from "react-router-dom";
 
@@ -15,6 +15,7 @@ import { useForm } from "react-hook-form"
 
 
 export const TodoForm =()=>{
+  const navigate = useNavigate()
   const onClickBack = () => navigate(-1);
 
   
