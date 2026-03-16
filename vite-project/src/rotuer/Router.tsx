@@ -11,10 +11,7 @@ export const Router =(()=>{
       <Route path="/" element={<Index />} />
       <Route path="/new" element={<NewTodo/>}/>
       <Route path="/edit" element={<h1>edit</h1>}/>
-    
       <Route path="*" element={<Page404/>} />
-
-
     </Routes>
   )
 }
