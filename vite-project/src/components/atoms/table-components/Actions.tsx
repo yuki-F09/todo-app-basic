@@ -3,22 +3,41 @@ import type {Todo} from "../../../types/type"
 import { Checkbox } from "../../ui/checkbox"
 import { AccordionTodo } from "@/components/organisms/Accordion"
 import { useNavigate } from "react-router-dom";
+import { doc, deleteDoc } from "firebase/firestore";
+import { db } from '@/firebase';
 
+import { todoContext } from "@/providers/TodoProvider";
+import { useContext } from "react"
 
 
 interface Props {
   todo: Todo
 }
 
+
+
 export const TodoActions = ({todo}:Props) => {
   const navigate = useNavigate()
+  const {todos, setTodos} = useContext(todoContext)
+
+
   const handleEdit = ()=>{
     return (
       navigate('/edit')
     )
   }
-  const handleDelete = () =>{
+  const handleDelete = async () => {
+    try{
+    deleteDoc(doc(db, "todos", todo.id));
+    setTodos((prev) => prev.filter((t) => t.id !== todo.id));
+    alert(`'${todo.title}' が削除されました。`);
+
+    } catch (error) {
+    console.error("ファイルの削除中にエラーが発生しました:", error);
+    alert("ファイルの削除に失敗しました");
+    }
   }
+
 
   return (
     <div className="flex gap-2">
