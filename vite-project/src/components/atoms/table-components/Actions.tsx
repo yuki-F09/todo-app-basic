@@ -23,7 +23,7 @@ export const TodoActions = ({todo}:Props) => {
 
   const handleEdit = ()=>{
     return (
-      navigate('/edit')
+      navigate(`/edit/${todo.id}`)
     )
   }
   const handleDelete = async () => {

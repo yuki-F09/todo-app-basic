@@ -13,3 +13,5 @@ export type TodoContextType = {
   todos: Todo[];
   setTodos: React.Dispatch<React.SetStateAction<Todo[]>>;
 };
+
+export type TodoFormParameters = Partial<Todo>

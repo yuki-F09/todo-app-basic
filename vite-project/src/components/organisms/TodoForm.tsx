@@ -5,31 +5,29 @@ import { /*getFirestore, */  addDoc,collection,serverTimestamp } from 'firebase/
 import { db } from '@/firebase';
 import { useNavigate } from "react-router-dom";
 
-
 import { Button } from "@/components/ui/button"
 import { useForm } from "react-hook-form"
 
+import type { Todo, TodoFormParameters } from '@/types/type';
 
 
+export const TodoForm =(prop:TodoFormParameters)=>{
 
-
-
-export const TodoForm =()=>{
   const navigate = useNavigate()
   const onClickBack = () => navigate(-1);
 
-  
   const { register, handleSubmit,formState: { errors } } = useForm({
   defaultValues: {
-    title: "初期値",
-    body:"body",
+    title: prop.title,
+    body:prop.body,
   }
 });
 
 
         //await setDoc(doc(db, 'todos'), data); addにしないとidをデフォで入れてくれない　editの時使いまわせる？
-  const onSubmit = async (data:object) => {
+  const onSubmit = async (data:TodoFormParameters) => {
       try {
+        alert("成功しました")
         await addDoc(collection(db, "todos"), {
           ...data,
           status: "new",
@@ -38,7 +36,6 @@ export const TodoForm =()=>{
       } 
       catch (e) {
         console.error("ユーザーデータの登録中にエラーが発生しました: ", e);
-        alert("ユーザーデータの登録に失敗しました。詳細はコンソールを確認してください。");
       }};
 
       return (
