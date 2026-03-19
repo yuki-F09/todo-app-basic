@@ -7,10 +7,10 @@ import { db } from '@/firebase';
 import { useEffect } from "react";
 import { todoContext } from "@/providers/TodoProvider";
 import { useContext } from "react"
+import React from 'react';
 
 
-
-export const Todos = ()=>{
+export const Todos = React.memo(()=>{
   const {todos, setTodos} = useContext(todoContext)
   useEffect(()=>{
     const fetchTodos = async ()=>{
@@ -35,3 +35,4 @@ export const Todos = ()=>{
   </>
   )
 }
+)

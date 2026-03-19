@@ -15,8 +15,7 @@ import type { TodoFormParameters, TodoFormData } from '@/types/type';
 export const TodoForm =(prop:TodoFormParameters)=>{
   const navigate = useNavigate()
   const onClickBack = () => navigate(-1);
-  console.log("再レンダリング todoForm")
-
+  // console.log("再レンダリング todoForm")
 
   const { register, handleSubmit, reset,formState: { errors } } = useForm<TodoFormData>();
 

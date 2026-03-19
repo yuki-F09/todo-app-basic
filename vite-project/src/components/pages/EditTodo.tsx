@@ -2,8 +2,9 @@ import { TodoForm } from "../organisms/TodoForm"
 import { useParams } from "react-router-dom";
 import { useContext } from "react";
 import { todoContext } from "@/providers/TodoProvider";
+import React from "react"
 
-export const EditTodo = ()=>{
+export const EditTodo = React.memo(()=>{
   const { id } = useParams();
   const { todos } = useContext(todoContext);
   const targetTodo = todos.find((todo) => todo.id === id);
@@ -13,4 +14,4 @@ export const EditTodo = ()=>{
       <TodoForm {...targetTodo} />
     </div>
   )
-}
+})

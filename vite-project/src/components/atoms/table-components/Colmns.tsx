@@ -3,7 +3,7 @@ import type { Todo } from "../../../types/type"
 import { TodoActions, CheckAction, OpenAccordion } from "./Actions"
 import { todoContext } from "@/providers/TodoProvider";
 import { useContext } from "react"
-
+import React from "react"
 
 export const columns: ColumnDef<Todo>[] = [
   {
@@ -47,13 +47,11 @@ export const columns: ColumnDef<Todo>[] = [
   {
     accessorKey:"actions",
     header:"アクション",
-    cell: ({row})=>{
+    cell: React.memo(({row})=>{
       return(
         <TodoActions todo={row.original}/>
       )
-
-
-    }
+    })
   }
 
 ]

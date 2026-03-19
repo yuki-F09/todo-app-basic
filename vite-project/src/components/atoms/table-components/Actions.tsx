@@ -16,7 +16,8 @@ interface Props {
 
 export const TodoActions = ({todo}:Props) => {
   const navigate = useNavigate()
-  const {todos, setTodos} = useContext(todoContext)
+  const {setTodos} = useContext(todoContext)
+  //console.log("actions.tsxのレンダリング")
 
 
   const handleEdit = ()=>{
@@ -63,7 +64,7 @@ export const HandleNewTodo = ()=>{
 
 export const CheckAction = async ({todo}:Props, setTodos:any)=>{
   const status = !todo.status
-  console.log(status)
+  //console.log(status)
   try{
     await updateDoc((doc(db, "todos", todo.id)),{
       status: status,
