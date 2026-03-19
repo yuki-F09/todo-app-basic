@@ -7,7 +7,6 @@ export const EditTodo = ()=>{
   const { id } = useParams();
   const { todos } = useContext(todoContext);
   const targetTodo = todos.find((todo) => todo.id === id);
-
   return (
     <div className="">
       <h1>Todo編集ページ</h1>

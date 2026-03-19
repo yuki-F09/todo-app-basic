@@ -3,7 +3,7 @@ export type Todo = {
 id: string;
 title: string;
 body?: string;
-status: "完了" | "未完了" ;
+status: boolean ;
 created_at?: Date;
 updated_at?: Date;
 deadline?: Date;
@@ -15,3 +15,9 @@ export type TodoContextType = {
 };
 
 export type TodoFormParameters = Partial<Todo>
+
+export type TodoFormData = {
+  title:string;
+  body?:string
+}
+
