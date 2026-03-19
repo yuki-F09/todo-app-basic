@@ -1,47 +1,62 @@
 
 //import { Input } from "../ui/input"
 
-import { /*getFirestore, */  addDoc,collection,serverTimestamp } from 'firebase/firestore';
+import { updateDoc,  addDoc,collection,serverTimestamp, doc } from 'firebase/firestore';
 import { db } from '@/firebase';
 import { useNavigate } from "react-router-dom";
 
-
 import { Button } from "@/components/ui/button"
 import { useForm } from "react-hook-form"
+import { useEffect } from 'react';
+
+import type { TodoFormParameters, TodoFormData } from '@/types/type';
 
 
-
-
-
-
-export const TodoForm =()=>{
+export const TodoForm =(prop:TodoFormParameters)=>{
   const navigate = useNavigate()
   const onClickBack = () => navigate(-1);
+  // console.log("再レンダリング todoForm")
 
-  
-  const { register, handleSubmit,formState: { errors } } = useForm({
-  defaultValues: {
-    title: "初期値",
-    body:"body",
-  }
-});
+  const { register, handleSubmit, reset,formState: { errors } } = useForm<TodoFormData>();
 
-
-        //await setDoc(doc(db, 'todos'), data); addにしないとidをデフォで入れてくれない　editの時使いまわせる？
-  const onSubmit = async (data:object) => {
+  useEffect(() => {
+    if (prop) {
+      reset({
+        title: prop.title,
+        body: prop.body,
+      });
+    }
+}, [prop]);
+  // TodoFormDataだとエラー出る　たぶんオブジェクトの中身かどうかとかだと思うけど
+  const onSubmit = async (data:TodoFormData) => {
       try {
+        alert("成功しました")
         await addDoc(collection(db, "todos"), {
           ...data,
-          status: "new",
+          status: false,
           createdAt: serverTimestamp(),
         })
       } 
       catch (e) {
-        console.error("ユーザーデータの登録中にエラーが発生しました: ", e);
-        alert("ユーザーデータの登録に失敗しました。詳細はコンソールを確認してください。");
+        console.error("データの保存中にエラーが発生しました: ", e);
       }};
 
-      return (
+  const onEditSubmit = async (data:TodoFormData)=>{
+    if (!prop.id) return;
+    try{
+      alert("成功しました")
+      // updateDocは更新する部分のみを第2引数に記載
+      await updateDoc(doc(db, "todos", prop.id),{
+      ...data,
+      updatedAt: serverTimestamp()
+      })
+    }
+    catch (e) {
+        console.error("データの保存中にエラーが発生しました: ", e);
+      }
+  }
+
+  return (
     <div className="form-area m-10">
       <label htmlFor="name" className="mb-10">タイトル</label>
       
@@ -53,7 +68,8 @@ export const TodoForm =()=>{
           placeholder="タイトルを入力してください"
           className="border-2 rounded h-10 my-3 w-full"
         />
-        <p className="text-red-500">{errors.title && <span>{errors.title.message}</span>}</p>
+        <p className="text-red-500">
+          {errors.title && <span>{errors.title.message}</span>}</p>
         <br/>
 
       <label htmlFor="name" className="">詳細</label>
@@ -66,7 +82,11 @@ export const TodoForm =()=>{
       ></textarea>
 
         <br/>
-      <Button onClick={handleSubmit(onSubmit)} type="submit" className="rounded bg-yellow-400 hover:bg-yellow-500" >作成</Button>
+      {prop.id?
+        <Button onClick={handleSubmit(onEditSubmit)} type="submit" className="rounded bg-green-400 hover:bg-green-500" >編集</Button>
+        :<Button onClick={handleSubmit(onSubmit)} type="submit" className="rounded bg-yellow-400 hover:bg-yellow-500" >作成</Button>
+      }
+      
 
       <Button onClick={onClickBack} className="ml-5 bg-blue-400 hover:bg-blue-600">Todo一覧に戻る</Button>
     </div>

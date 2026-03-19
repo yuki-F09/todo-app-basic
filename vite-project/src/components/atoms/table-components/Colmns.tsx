@@ -1,17 +1,20 @@
 import type { ColumnDef } from "@tanstack/react-table"
 import type { Todo } from "../../../types/type"
 import { TodoActions, CheckAction, OpenAccordion } from "./Actions"
-
-
+import { todoContext } from "@/providers/TodoProvider";
+import { useContext } from "react"
+import React from "react"
 
 export const columns: ColumnDef<Todo>[] = [
   {
     accessorKey: "checkbox",
     header: "",
     cell: ({row}) =>{
+      const  { setTodos } = useContext(todoContext);
+      const status = row.original.status
       return (
         <>
-          <CheckAction todo={row.original}/>
+          <input type="checkbox" checked={status} onChange={()=>CheckAction({ todo: row.original }, setTodos)}/>
         </>
       )}
   
@@ -33,9 +36,9 @@ export const columns: ColumnDef<Todo>[] = [
     cell: ({row}) =>{
       return (
         <div className="text-left">
-          {row.original.status === "完了"?
-          <p><span className="bg-yellow-200">{row.original.status}</span></p> :
-          <p>{row.original.status}</p>
+          {row.original.status === true ?
+          <p><span className="bg-yellow-200">完了</span></p> :
+          <p>未完了</p>
           }
           </div>
       )
@@ -44,13 +47,11 @@ export const columns: ColumnDef<Todo>[] = [
   {
     accessorKey:"actions",
     header:"アクション",
-    cell: ({row})=>{
+    cell: React.memo(({row})=>{
       return(
         <TodoActions todo={row.original}/>
       )
-
-
-    }
+    })
   }
 
 ]

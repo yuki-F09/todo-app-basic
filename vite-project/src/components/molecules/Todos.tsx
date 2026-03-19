@@ -2,29 +2,26 @@ import type { Todo } from "../../types/type"
 
 import { columns } from "../atoms/table-components/Colmns"
 import { DataTable } from "../atoms/table-components/Table"
-import { getDocs, collection, doc, setDoc, getDoc } from 'firebase/firestore';
+import { getDocs, collection } from 'firebase/firestore';
 import { db } from '@/firebase';
 import { useEffect } from "react";
-import { useState } from "react";
+import { todoContext } from "@/providers/TodoProvider";
+import { useContext } from "react"
+import React from 'react';
 
 
-export const Todos = ()=>{
-  const [todos, setTodos] = useState<any[]>([])
-
+export const Todos = React.memo(()=>{
+  const {todos, setTodos} = useContext(todoContext)
   useEffect(()=>{
     const fetchTodos = async ()=>{
       const querySnapshot = await getDocs(collection(db, "todos"));
-      const todos = querySnapshot.docs.map((doc) => ({
+      const fetchedTodos = querySnapshot.docs.map((doc) => ({
       id: doc.id,
-     ...doc.data(),
+     ...(doc.data() as Omit<Todo, "id">),
     }))
-      todos.map((todo)=>{
-        console.log(todo)
-      });
-      setTodos(todos)
+      setTodos(fetchedTodos)
     }
     fetchTodos()
-
 
   },[]
   )
@@ -38,3 +35,4 @@ export const Todos = ()=>{
   </>
   )
 }
+)
